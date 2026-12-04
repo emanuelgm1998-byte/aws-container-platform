@@ -1,0 +1,8 @@
+flowchart LR
+    n0["Recorded healthy releases<br/>Select previous immutable digest"]
+    n1["Generate new plan<br/>Same account, region and environment"]
+    n0 --> n1
+    n2["Approve digest<br/>Reviewed plan with no destructive change"]
+    n1 --> n2
+    n3["Verify primary service<br/>Confirm rollout and expected image"]
+    n2 --> n3

@@ -1,0 +1,10 @@
+flowchart LR
+    n0["Release<br/>ECR image pinned by digest"]
+    n1["Service<br/>Rolling updates and circuit breaker"]
+    n0 --> n1
+    n2["Task definition<br/>Nonroot, read-only, separate roles"]
+    n1 --> n2
+    n3["Health<br/>Task checks and optional ALB IP targets"]
+    n2 --> n3
+    n4["Operations<br/>CloudWatch alarms, logs and metrics"]
+    n3 --> n4

@@ -1,0 +1,519 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": "1.0.0"
+    },
+    "name": {
+      "type": "string"
+    },
+    "profile": {
+      "enum": [
+        "starter",
+        "professional",
+        "enterprise"
+      ]
+    },
+    "mode": {
+      "enum": [
+        "development",
+        "deployment"
+      ]
+    },
+    "environment": {
+      "type": "string"
+    },
+    "region": {
+      "type": "string"
+    },
+    "account_id": {
+      "type": "string"
+    },
+    "integration": {
+      "enum": [
+        "standalone",
+        "existing",
+        "foundation",
+        "devsecops"
+      ]
+    },
+    "state": {
+      "type": "object",
+      "properties": {
+        "bucket": {
+          "type": "string"
+        },
+        "audit_bucket": {
+          "type": "string"
+        },
+        "kms_arn": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "bucket",
+        "audit_bucket",
+        "kms_arn"
+      ],
+      "additionalProperties": false
+    },
+    "network": {
+      "type": "object",
+      "properties": {
+        "cidr": {
+          "type": "string"
+        },
+        "azs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "connectivity": {
+          "enum": [
+            "endpoints",
+            "nat",
+            "existing"
+          ]
+        },
+        "enable_public": {
+          "type": "boolean"
+        },
+        "flow_logs_bucket_arn": {
+          "type": "string"
+        },
+        "existing": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "vpc_id": {
+                  "type": "string"
+                },
+                "app": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "data": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "edge": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "egress_confirmed": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "vpc_id",
+                "app",
+                "data",
+                "edge",
+                "egress_confirmed"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "cidr",
+        "azs",
+        "connectivity",
+        "enable_public",
+        "flow_logs_bucket_arn",
+        "existing"
+      ],
+      "additionalProperties": false
+    },
+    "logging": {
+      "type": "object",
+      "properties": {
+        "kms_arn": {
+          "type": "string"
+        },
+        "registry_kms_arn": {
+          "type": "string"
+        },
+        "retention": {
+          "type": "integer"
+        },
+        "insights": {
+          "type": "boolean"
+        },
+        "alarm_topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "kms_arn",
+        "registry_kms_arn",
+        "retention",
+        "insights",
+        "alarm_topics"
+      ],
+      "additionalProperties": false
+    },
+    "features": {
+      "type": "object",
+      "properties": {
+        "spot": {
+          "type": "boolean"
+        },
+        "service_connect": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "spot",
+        "service_connect"
+      ],
+      "additionalProperties": false
+    },
+    "github": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "repository": {
+              "type": "string"
+            },
+            "branch": {
+              "type": "string"
+            },
+            "environment": {
+              "type": "string"
+            },
+            "boundary_arn": {
+              "type": "string"
+            },
+            "existing_oidc_arn": {
+              "type": "string"
+            },
+            "plan_policy_arn": {
+              "type": "string"
+            },
+            "deploy_policy_arn": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "repository",
+            "branch",
+            "environment",
+            "boundary_arn",
+            "existing_oidc_arn",
+            "plan_policy_arn",
+            "deploy_policy_arn"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "enable_rds": {
+          "type": "boolean"
+        },
+        "enable_efs": {
+          "type": "boolean"
+        },
+        "multi_az": {
+          "type": "boolean"
+        },
+        "kms_arn": {
+          "type": "string"
+        },
+        "db_class": {
+          "type": "string"
+        },
+        "backup_days": {
+          "type": "integer"
+        },
+        "backup": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "role_arn": {
+                  "type": "string"
+                },
+                "vault_name": {
+                  "type": "string"
+                },
+                "retention_days": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "role_arn",
+                "vault_name",
+                "retention_days"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "enable_rds",
+        "enable_efs",
+        "multi_az",
+        "kms_arn",
+        "db_class",
+        "backup_days",
+        "backup"
+      ],
+      "additionalProperties": false
+    },
+    "alb": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "off",
+            "internal",
+            "public",
+            "demo"
+          ]
+        },
+        "certificate_arn": {
+          "type": "string"
+        },
+        "cidrs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "logging_bucket": {
+          "type": "string"
+        },
+        "waf_arn": {
+          "type": "string"
+        },
+        "zone_id": {
+          "type": "string"
+        },
+        "dns_name": {
+          "type": "string"
+        },
+        "redirect_http": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "mode",
+        "certificate_arn",
+        "cidrs",
+        "logging_bucket",
+        "waf_arn",
+        "zone_id",
+        "dns_name",
+        "redirect_http"
+      ],
+      "additionalProperties": false
+    },
+    "services": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "image": {
+            "type": "string"
+          },
+          "context": {
+            "type": "string"
+          },
+          "dockerfile": {
+            "type": "string"
+          },
+          "mount_path": {
+            "type": "string"
+          },
+          "user": {
+            "type": "string"
+          },
+          "health_path": {
+            "type": "string"
+          },
+          "registry_secret": {
+            "type": "string"
+          },
+          "source": {
+            "enum": [
+              "build",
+              "ecr",
+              "external",
+              "prebuilt"
+            ]
+          },
+          "architecture": {
+            "enum": [
+              "X86_64",
+              "ARM64"
+            ]
+          },
+          "port": {
+            "type": "integer"
+          },
+          "cpu": {
+            "type": "integer"
+          },
+          "memory": {
+            "type": "integer"
+          },
+          "desired": {
+            "type": "integer"
+          },
+          "critical": {
+            "type": "boolean"
+          },
+          "spot": {
+            "type": "boolean"
+          },
+          "discover": {
+            "type": "boolean"
+          },
+          "readonly": {
+            "type": "boolean"
+          },
+          "health_command": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "environment": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "secrets": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "secret_kms_arns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "route": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "priority": {
+                    "type": "integer"
+                  },
+                  "hosts": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "paths": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "priority",
+                  "hosts",
+                  "paths"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scaling": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "minimum": {
+                    "type": "integer"
+                  },
+                  "maximum": {
+                    "type": "integer"
+                  },
+                  "cpu_target": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "minimum",
+                  "maximum",
+                  "cpu_target"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 40
+    }
+  },
+  "required": [
+    "version",
+    "name",
+    "profile",
+    "mode",
+    "environment",
+    "region",
+    "account_id",
+    "integration",
+    "state",
+    "network",
+    "logging",
+    "features",
+    "github",
+    "data",
+    "alb",
+    "services"
+  ],
+  "additionalProperties": false
+}

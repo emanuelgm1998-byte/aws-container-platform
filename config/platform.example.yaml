@@ -1,0 +1,47 @@
+version: "1.0.0"
+name: "container-platform"
+profile: "starter"
+mode: "development"
+environment: "sandbox"
+region: "us-east-1"
+account_id: ""
+integration: "standalone"
+state:
+  bucket: ""
+  audit_bucket: ""
+  kms_arn: ""
+network:
+  cidr: "10.42.0.0/16"
+  azs: ["us-east-1a","us-east-1b"]
+  connectivity: "endpoints"
+  enable_public: false
+  flow_logs_bucket_arn: ""
+  existing: null
+logging:
+  kms_arn: ""
+  registry_kms_arn: ""
+  retention: 30
+  insights: false
+  alarm_topics: []
+features:
+  spot: false
+  service_connect: false
+github: null
+data:
+  enable_rds: false
+  enable_efs: false
+  multi_az: false
+  kms_arn: ""
+  db_class: "db.t4g.micro"
+  backup_days: 7
+  backup: null
+alb:
+  mode: "off"
+  certificate_arn: ""
+  cidrs: []
+  logging_bucket: ""
+  waf_arn: ""
+  zone_id: ""
+  dns_name: ""
+  redirect_http: false
+services: [{"name":"api"}]

@@ -1,0 +1,10 @@
+flowchart LR
+    n0["Approved GitHub subject<br/>Trusted branch or protected environment"]
+    n1["IAM OIDC<br/>Exact repository and audience"]
+    n0 --> n1
+    n2["Plan / Deploy / Build<br/>Three roles and scoped policies"]
+    n1 --> n2
+    n3["Task execution<br/>Image pulls, logs and secret references"]
+    n2 --> n3
+    n4["Task role<br/>Application identity and optional EFS"]
+    n3 --> n4

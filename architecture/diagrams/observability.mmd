@@ -1,0 +1,10 @@
+flowchart LR
+    n0["Application<br/>Structured HTTP logs and health"]
+    n1["CloudWatch Logs<br/>KMS and selected retention"]
+    n0 --> n1
+    n2["ECS metrics<br/>CPU and memory alarms"]
+    n1 --> n2
+    n3["Optional ALB<br/>Healthy target alarms"]
+    n2 --> n3
+    n4["Operational response<br/>Approved SNS actions and runbooks"]
+    n3 --> n4

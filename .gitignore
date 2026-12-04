@@ -1,0 +1,13 @@
+.venv/
+.tools/
+.platform/
+dist/
+__pycache__/
+.ruff_cache/
+.terraform/
+*.tfstate*
+*.tfplan
+*.tfvars
+*.tfvars.json
+config/platform.local.yaml
+.env

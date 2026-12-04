@@ -1,0 +1,10 @@
+flowchart LR
+    n0["Package<br/>Verify SHA-256, extract cleanly"]
+    n1["Windows / Linux<br/>Install hash-locked runtime"]
+    n0 --> n1
+    n2["Configure<br/>Select shared profile and YAML"]
+    n1 --> n2
+    n3["Preflight and validate<br/>Check tools, mocks and policies"]
+    n2 --> n3
+    n4["Release candidate<br/>Generate reproducible ZIP"]
+    n3 --> n4

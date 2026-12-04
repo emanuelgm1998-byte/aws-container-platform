@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1146" height="500" viewBox="0 0 1146 500" role="img" aria-labelledby="title">
+<title id="title">Local installation</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="#527386"/></marker></defs>
+<rect width="1146" height="500" fill="#ecf3f7"/>
+<rect width="1146" height="111" fill="#101d2d"/>
+<text x="35" y="38" fill="#aac8dd" font-family="Arial,sans-serif" font-size="15" font-weight="700">AWS CONTAINER PLATFORM  /  03 OF 07</text>
+<text x="34" y="83" fill="#f2f8fc" font-family="Arial,sans-serif" font-size="34" font-weight="700">Local installation</text>
+<path d="M351 214H414" fill="none" stroke="#527386" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M730 214H794" fill="none" stroke="#527386" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M951 273V319" fill="none" stroke="#527386" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M794 378H730" fill="none" stroke="#527386" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="35" y="155" width="316" height="118" rx="10" fill="white" stroke="#a7bac8"/>
+<text x="55" y="199" fill="#12283d" font-family="Arial,sans-serif" font-size="19" font-weight="700">Package</text>
+<text x="55" y="227" fill="#3f5c72" font-family="Arial,sans-serif" font-size="13">Verify SHA-256, extract cleanly</text>
+<rect x="414" y="155" width="316" height="118" rx="10" fill="white" stroke="#a7bac8"/>
+<text x="434" y="199" fill="#12283d" font-family="Arial,sans-serif" font-size="19" font-weight="700">Windows / Linux</text>
+<text x="434" y="227" fill="#3f5c72" font-family="Arial,sans-serif" font-size="13">Install hash-locked runtime</text>
+<rect x="794" y="155" width="316" height="118" rx="10" fill="white" stroke="#a7bac8"/>
+<text x="814" y="199" fill="#12283d" font-family="Arial,sans-serif" font-size="19" font-weight="700">Configure</text>
+<text x="814" y="227" fill="#3f5c72" font-family="Arial,sans-serif" font-size="13">Select shared profile and YAML</text>
+<rect x="794" y="319" width="316" height="118" rx="10" fill="white" stroke="#a7bac8"/>
+<text x="814" y="363" fill="#12283d" font-family="Arial,sans-serif" font-size="19" font-weight="700">Preflight and validate</text>
+<text x="814" y="391" fill="#3f5c72" font-family="Arial,sans-serif" font-size="13">Check tools, mocks and policies</text>
+<rect x="414" y="319" width="316" height="118" rx="10" fill="white" stroke="#a7bac8"/>
+<text x="434" y="363" fill="#12283d" font-family="Arial,sans-serif" font-size="19" font-weight="700">Release candidate</text>
+<text x="434" y="391" fill="#3f5c72" font-family="Arial,sans-serif" font-size="13">Generate reproducible ZIP</text>
+</svg>

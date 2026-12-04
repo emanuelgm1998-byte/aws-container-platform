@@ -1,0 +1,3 @@
+profile: starter
+services:
+  - name: api

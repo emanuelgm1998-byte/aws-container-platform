@@ -1,0 +1,10 @@
+profile: professional
+services:
+  - name: frontend
+    desired: 2
+    critical: true
+  - name: api
+    desired: 2
+    critical: true
+    scaling: {minimum: 2, maximum: 6, cpu_target: 60}
+  - name: worker

@@ -1,0 +1,6 @@
+title = "Container platform source"
+[extend]
+useDefault = true
+[[allowlists]]
+description = "Build and tool directories"
+paths = ['''(^|[\\/])\.(git|tools|venv|platform|terraform)([\\/]|$)''']

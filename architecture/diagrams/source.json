@@ -1,0 +1,296 @@
+{
+  "high-level": [
+    "High-level AWS architecture",
+    [
+      "Clients and operators",
+      "Route 53 resolves DNS|HTTPS reaches the ALB"
+    ],
+    [
+      "GitHub Actions",
+      "Checks and protected review|OIDC into buyer AWS",
+      "iam"
+    ],
+    [
+      "AWS workload",
+      "Public or internal ALB|Optional WAF association",
+      "elb"
+    ],
+    [
+      "Private Fargate",
+      "Service tasks in distinct AZs|ECR immutable image",
+      "ecs"
+    ],
+    [
+      "Data and operations",
+      "Optional RDS / EFS|CloudWatch metrics and logs",
+      "cloudwatch"
+    ]
+  ],
+  "multi-az": [
+    "Multi-AZ network",
+    [
+      "Regional VPC",
+      "Private DNS, IPv4 CIDR",
+      "vpc"
+    ],
+    [
+      "Public edge",
+      "ALB and zonal NAT when enabled",
+      "elb"
+    ],
+    [
+      "Private application",
+      "ECS tasks without public IPs",
+      "ecs"
+    ],
+    [
+      "Isolated data",
+      "Database and EFS subnets"
+    ],
+    [
+      "Ownership boundary",
+      "Customer network IDs supported"
+    ]
+  ],
+  "ecs-runtime": [
+    "ECS runtime",
+    [
+      "Release",
+      "ECR image pinned by digest",
+      "ecr"
+    ],
+    [
+      "Service",
+      "Rolling updates and circuit breaker",
+      "ecs"
+    ],
+    [
+      "Task definition",
+      "Nonroot, read-only, separate roles",
+      "iam"
+    ],
+    [
+      "Health",
+      "Task checks and optional ALB IP targets",
+      "elb"
+    ],
+    [
+      "Operations",
+      "CloudWatch alarms, logs and metrics",
+      "cloudwatch"
+    ]
+  ],
+  "multi-service": [
+    "Multi-service routing",
+    [
+      "Shared ALB",
+      "Host or path conditions|Explicit priority",
+      "elb"
+    ],
+    [
+      "API service",
+      "Separate target group|Independent scaling"
+    ],
+    [
+      "Frontend",
+      "Separate task definition|Separate target group"
+    ],
+    [
+      "Worker",
+      "No target group or public listener"
+    ],
+    [
+      "Optional discovery",
+      "Service Connect for approved egress"
+    ]
+  ],
+  "iam-oidc": [
+    "IAM and OIDC",
+    [
+      "Approved GitHub subject",
+      "Trusted branch or protected environment"
+    ],
+    [
+      "IAM OIDC",
+      "Exact repository and audience",
+      "iam"
+    ],
+    [
+      "Plan / Deploy / Build",
+      "Three roles and scoped policies"
+    ],
+    [
+      "Task execution",
+      "Image pulls, logs and secret references"
+    ],
+    [
+      "Task role",
+      "Application identity and optional EFS"
+    ]
+  ],
+  "private-connectivity": [
+    "Private connectivity",
+    [
+      "Task ENI",
+      "No public IP",
+      "ecs"
+    ],
+    [
+      "Interface endpoints",
+      "ECR API, ECR DKR, Logs, Secrets Manager"
+    ],
+    [
+      "S3 gateway",
+      "Private ECR image layers",
+      "s3"
+    ],
+    [
+      "Zonal NAT",
+      "Optional external registry egress"
+    ],
+    [
+      "Customer connectivity",
+      "Existing subnets and verified egress"
+    ]
+  ],
+  "terraform-stacks": [
+    "Terraform stack contracts",
+    [
+      "Bootstrap",
+      "Versioned S3, KMS, TLS and locking",
+      "s3"
+    ],
+    [
+      "Foundation",
+      "VPC, OIDC, cluster and registries",
+      "vpc"
+    ],
+    [
+      "Data",
+      "Optional persistence and AWS Backup"
+    ],
+    [
+      "Runtime",
+      "Services, targets and autoscaling",
+      "ecs"
+    ]
+  ],
+  "deployment": [
+    "Reviewed delivery sequence",
+    [
+      "Bootstrap + Foundation",
+      "Choose account, region and stack"
+    ],
+    [
+      "Build and security gates",
+      "Run a local image scan"
+    ],
+    [
+      "ECR publication",
+      "Resolve immutable digest",
+      "ecr"
+    ],
+    [
+      "Plan and approval",
+      "Match exact saved digest"
+    ],
+    [
+      "Apply and verify",
+      "Check ECS stability and record history",
+      "ecs"
+    ]
+  ],
+  "rollback": [
+    "Application rollback",
+    [
+      "Recorded healthy releases",
+      "Select previous immutable digest"
+    ],
+    [
+      "Generate new plan",
+      "Same account, region and environment"
+    ],
+    [
+      "Approve digest",
+      "Reviewed plan with no destructive change"
+    ],
+    [
+      "Verify primary service",
+      "Confirm rollout and expected image",
+      "ecs"
+    ]
+  ],
+  "observability": [
+    "Observability",
+    [
+      "Application",
+      "Structured HTTP logs and health"
+    ],
+    [
+      "CloudWatch Logs",
+      "KMS and selected retention",
+      "cloudwatch"
+    ],
+    [
+      "ECS metrics",
+      "CPU and memory alarms"
+    ],
+    [
+      "Optional ALB",
+      "Healthy target alarms",
+      "elb"
+    ],
+    [
+      "Operational response",
+      "Approved SNS actions and runbooks"
+    ]
+  ],
+  "installation": [
+    "Local installation",
+    [
+      "Package",
+      "Verify SHA-256, extract cleanly"
+    ],
+    [
+      "Windows / Linux",
+      "Install hash-locked runtime"
+    ],
+    [
+      "Configure",
+      "Select shared profile and YAML"
+    ],
+    [
+      "Preflight and validate",
+      "Check tools, mocks and policies"
+    ],
+    [
+      "Release candidate",
+      "Generate reproducible ZIP"
+    ]
+  ],
+  "portfolio-integration": [
+    "Portfolio integration",
+    [
+      "Standalone",
+      "Platform owns selected AWS resources"
+    ],
+    [
+      "Existing AWS resources",
+      "Pass reviewed customer identifiers"
+    ],
+    [
+      "Secure Cloud Foundation",
+      "Map existing VPC and subnet outputs",
+      "vpc"
+    ],
+    [
+      "DevSecOps Platform",
+      "Consume ECR digest and promotion outputs",
+      "ecr"
+    ],
+    [
+      "Independent release",
+      "Own CLI, CI, templates and package"
+    ]
+  ]
+}

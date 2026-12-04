@@ -1,0 +1,10 @@
+flowchart LR
+    n0["Standalone<br/>Platform owns selected AWS resources"]
+    n1["Existing AWS resources<br/>Pass reviewed customer identifiers"]
+    n0 --> n1
+    n2["Secure Cloud Foundation<br/>Map existing VPC and subnet outputs"]
+    n1 --> n2
+    n3["DevSecOps Platform<br/>Consume ECR digest and promotion outputs"]
+    n2 --> n3
+    n4["Independent release<br/>Own CLI, CI, templates and package"]
+    n3 --> n4

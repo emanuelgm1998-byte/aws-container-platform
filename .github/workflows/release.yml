@@ -1,0 +1,35 @@
+name: Prepare local-verifiable distribution
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gates:
+    uses: ./.github/workflows/ci.yml
+  candidate:
+    needs: gates
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12.12"
+      - run: python -m pip install --require-hashes -r requirements.lock
+      - run: python scripts/install_tools.py syft
+      - run: syft scan dir:. --source-name aws-container-platform --source-version 1.0.0 --exclude './.git/**' --exclude './.tools/**' -o spdx-json="$RUNNER_TEMP/platform.spdx.json"
+      - run: |
+          python -m container_platform package --sbom "$RUNNER_TEMP/platform.spdx.json"
+          python -m container_platform package --sbom "$RUNNER_TEMP/platform.spdx.json" --output "$RUNNER_TEMP/second"
+          cmp dist/checksums.sha256 "$RUNNER_TEMP/second/checksums.sha256"
+          python -m container_platform package --verify dist/aws-container-platform-v1.0.0.zip --extract "$RUNNER_TEMP/unpacked"
+          cd "$RUNNER_TEMP/unpacked"
+          python -m container_platform validate
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: aws-container-platform-v1.0.0
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7

@@ -1,0 +1,8 @@
+flowchart LR
+    n0["Bootstrap<br/>Versioned S3, KMS, TLS and locking"]
+    n1["Foundation<br/>VPC, OIDC, cluster and registries"]
+    n0 --> n1
+    n2["Data<br/>Optional persistence and AWS Backup"]
+    n1 --> n2
+    n3["Runtime<br/>Services, targets and autoscaling"]
+    n2 --> n3

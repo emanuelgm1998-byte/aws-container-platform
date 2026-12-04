@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "name": "aws-container-platform",
+  "version": "1.0.0",
+  "series": "03/07",
+  "architecture_revision": "V3",
+  "default_mode": "development",
+  "stacks": [
+    "bootstrap",
+    "foundation",
+    "data",
+    "runtime"
+  ],
+  "profiles": [
+    "starter",
+    "professional",
+    "enterprise"
+  ],
+  "integration_modes": [
+    "standalone",
+    "existing",
+    "foundation",
+    "devsecops"
+  ],
+  "license": "owner approval pending",
+  "artifact": "aws-container-platform-v1.0.0.zip"
+}

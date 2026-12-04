@@ -1,0 +1,10 @@
+flowchart LR
+    n0["Bootstrap + Foundation<br/>Choose account, region and stack"]
+    n1["Build and security gates<br/>Run a local image scan"]
+    n0 --> n1
+    n2["ECR publication<br/>Resolve immutable digest"]
+    n1 --> n2
+    n3["Plan and approval<br/>Match exact saved digest"]
+    n2 --> n3
+    n4["Apply and verify<br/>Check ECS stability and record history"]
+    n3 --> n4

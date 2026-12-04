@@ -1,0 +1,10 @@
+flowchart LR
+    n0["Clients and operators<br/>Route 53 resolves DNS<br/>HTTPS reaches the ALB"]
+    n1["GitHub Actions<br/>Checks and protected review<br/>OIDC into buyer AWS"]
+    n2["AWS workload<br/>Public or internal ALB<br/>Optional WAF association"]
+    n3["Private Fargate<br/>Service tasks in distinct AZs<br/>ECR immutable image"]
+    n4["Data and operations<br/>Optional RDS / EFS<br/>CloudWatch metrics and logs"]
+    n0 --> n2
+    n1 -. approved deployment .-> n3
+    n2 --> n3
+    n3 --> n4

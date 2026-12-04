@@ -1,0 +1,92 @@
+![AWS Container Platform, Architecture Series 03/07, with a gold griffin](assets/banner.png)
+
+# AWS Container Platform
+
+**Build. Deploy. Scale. Secure.**
+
+Version 1.0.0 · Architecture V3 · [Español](README.es.md)
+
+A buyer-operated Amazon ECS Fargate platform for APIs, web applications and workers. One YAML configuration controls private networking, immutable container releases, routing and scaling. Four Terraform stacks separate the lifetime of shared infrastructure, persistent data and running services.
+
+## Business use
+
+Without a common runtime, application teams often set up registries, networking and delivery approvals independently. Platform owners can use the same deployment contract for a single service or several independent applications. Teams bring their own container, and operators retain control of their account, state, network and costs.
+
+## Architecture
+
+![High-level AWS architecture with private Fargate, a controlled delivery plane and optional data](architecture/diagrams/high-level.png)
+
+Route 53 resolves the optional hostname. ACM supplies the ALB listener certificate, and an optional regional WAF ACL attaches to the ALB. ECS tasks run in private application subnets. Optional RDS and EFS use isolated data subnets. GitHub Actions belongs to the delivery plane.
+
+[12 architecture diagrams](architecture/diagrams/README.md) · [Architecture decisions](ARCHITECTURE-DECISIONS.md) · [Threat model](architecture/threat-model/README.md)
+
+## Capabilities
+
+- **Private networking.** Multi-AZ VPC or buyer-provided subnet IDs, with endpoints, zonal NAT or existing egress. The task ENIs remain private.
+- **Container delivery.** Managed or external registries, Linux X86_64 and ARM64 workload settings, independent services, digest pinning, rolling deployments and circuit breaker.
+- **Routing.** Optional internal or internet-facing ALB, HTTPS through ACM, host and path rules, IP target groups, opt-in Route 53 and WAF association.
+- **Storage.** Optional RDS PostgreSQL and EFS with separate Terraform state, encryption and AWS Backup integration.
+- **Operations.** Separate execution and task roles, OIDC with buyer-owned policies, CloudWatch telemetry, autoscaling and verified-digest rollback.
+
+The implementation uses Python, Terraform, GitHub Actions, Docker, Trivy, Checkov, Gitleaks, TFLint and Syft. [Versions and hashes](versions.lock) · [Terraform engineering](terraform/README.md)
+
+## Profiles and integration
+
+| Profile | Default shape | Intended use |
+| --- | --- | --- |
+| Starter | One service with one task, rolling updates, optional routes | Initial application with a small footprint |
+| Professional | Multiservice configuration, per-service scaling and opt-in HTTPS/data | SaaS and production teams |
+| Enterprise | Shared core, longer log retention, independent environment states and governance options | Multiple controlled environments |
+
+All profiles start in Development Mode. Cost-bearing services are selected explicitly. The four integration modes are standalone, customer infrastructure, AWS Secure Cloud Foundation outputs and AWS DevSecOps Platform release digests. [Configuration and ownership](docs/CONFIGURATION.md) · [Costs](COST-ESTIMATION.md)
+
+## Quick start
+
+From the project root, use Python 3.10–3.14. The installer is workspace-local.
+
+**PowerShell**
+
+```powershell
+.\scripts\install.ps1
+.\.venv\Scripts\python.exe -m container_platform configure --profile starter
+.\.venv\Scripts\python.exe -m container_platform validate
+```
+
+**Bash**
+
+```bash
+bash scripts/install.sh
+.venv/bin/python -m container_platform configure --profile starter
+.venv/bin/python -m container_platform validate
+```
+
+[Full quick start](QUICKSTART.md) · [Bring your own container](docs/CONFIGURATION.md#bring-your-own-container) · [Future buyer deployment](docs/DEPLOYMENT.md)
+
+## Repository map
+
+| Path | Purpose |
+| --- | --- |
+| [container_platform](container_platform/) | Installer, configuration, release orchestration and ZIP |
+| [terraform](terraform/) | Four separately managed stacks and shared modules |
+| [workflows](.github/workflows/) | CI, release candidate packaging and protected plan/apply |
+| [examples](examples/) | Reference HTTP app, single service and multiservice configurations |
+| [tests](tests/) | Local HTTP, configuration, safety and package checks |
+
+## Security and assurance
+
+Development Mode blocks AWS operations before credentials or subprocesses are used. Local Terraform checks use a disabled backend and mock AWS providers. Future AWS delivery uses an exact account, region, environment, source and plan digest. Destructive plans require separate recovery procedures. [Controls](SECURITY.md) · [Validation](VALIDATION.md) · [AWS Well-Architected alignment](docs/WELL-ARCHITECTED.md)
+
+Scaling is independent per service. Fixed capacity is Terraform-owned. For scaled services, the scaling target owns desired count while Terraform owns its bounds. Recovering an image requires a new, explicitly approved plan. [Operational trade-offs](docs/OPERATIONS.md)
+
+## Commercial distribution
+
+The deterministic ZIP includes source, Terraform, documentation, editable diagrams, tests, SPDX inventory when available and per-file SHA-256 checks. Review local evidence and remaining acceptance steps in the [engineering report](FINAL-ENGINEERING-REPORT.md). The buyer operates future AWS resources. Commercial license terms remain an owner decision. [Commercial scope](PRODUCT.md) · [License status](LICENSE)
+
+## Author and credentials
+
+**Emanuel Gonzalez Michea** · [GitHub](https://github.com/emanuelgm1998-byte) · [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
+
+Select a badge to verify the credential on Credly.
+
+<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" width="126" height="126" alt="AWS Certified Developer – Associate"></a>
+<a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" width="126" height="126" alt="CompTIA Security+ ce Certification"></a>

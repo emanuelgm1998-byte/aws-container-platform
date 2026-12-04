@@ -1,0 +1,10 @@
+flowchart LR
+    n0["Shared ALB<br/>Host or path conditions<br/>Explicit priority"]
+    n1["API service<br/>Separate target group<br/>Independent scaling"]
+    n0 --> n1
+    n2["Frontend<br/>Separate task definition<br/>Separate target group"]
+    n1 --> n2
+    n3["Worker<br/>No target group or public listener"]
+    n2 --> n3
+    n4["Optional discovery<br/>Service Connect for approved egress"]
+    n3 --> n4

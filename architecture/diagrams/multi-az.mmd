@@ -1,0 +1,10 @@
+flowchart LR
+    n0["Regional VPC<br/>Private DNS, IPv4 CIDR"]
+    n1["Public edge<br/>ALB and zonal NAT when enabled"]
+    n0 --> n1
+    n2["Private application<br/>ECS tasks without public IPs"]
+    n1 --> n2
+    n3["Isolated data<br/>Database and EFS subnets"]
+    n2 --> n3
+    n4["Ownership boundary<br/>Customer network IDs supported"]
+    n3 --> n4

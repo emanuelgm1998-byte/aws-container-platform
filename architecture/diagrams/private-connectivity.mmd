@@ -1,0 +1,10 @@
+flowchart LR
+    n0["Task ENI<br/>No public IP"]
+    n1["Interface endpoints<br/>ECR API, ECR DKR, Logs, Secrets Manager"]
+    n0 --> n1
+    n2["S3 gateway<br/>Private ECR image layers"]
+    n1 --> n2
+    n3["Zonal NAT<br/>Optional external registry egress"]
+    n2 --> n3
+    n4["Customer connectivity<br/>Existing subnets and verified egress"]
+    n3 --> n4
