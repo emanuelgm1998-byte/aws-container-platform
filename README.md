@@ -4,13 +4,25 @@
 
 **Build. Deploy. Scale. Secure.**
 
-Version 1.0.0 · Architecture V3 · [Español](README.es.md)
+Engineering candidate 1.0.0 · Architecture V3 · Series 03/07 · [Español](README.es.md)
 
 A buyer-operated Amazon ECS Fargate platform for APIs, web applications and workers. One YAML configuration controls private networking, immutable container releases, routing and scaling. Four Terraform stacks separate the lifetime of shared infrastructure, persistent data and running services.
 
-## Business use
+**Delivery status:** implemented runtime infrastructure and local tooling. Six Checkov findings and live AWS acceptance remain open. [Validation and limitations](VALIDATION.md)
 
-Without a common runtime, application teams often set up registries, networking and delivery approvals independently. Platform owners can use the same deployment contract for a single service or several independent applications. Teams bring their own container, and operators retain control of their account, state, network and costs.
+[Architecture](#architecture) · [Quick start](#quick-start) · [Validation](#security-and-assurance) · [Commercial enquiries](#delivery-and-commercial-enquiries)
+
+## Business value
+
+For SaaS teams, application owners and cloud consultants who want a repeatable ECS Fargate runtime for their own containers. The platform separates application releases from shared infrastructure and persistent data ownership.
+
+| Team need | Delivered mechanism | Practical value |
+| --- | --- | --- |
+| A common runtime for multiple applications | One configuration contract with independent service settings | Review routing, sizing and release inputs consistently. |
+| Controlled container changes | Immutable image digests, rolling updates and circuit-breaker configuration | Make the intended application revision explicit in delivery and recovery. |
+| Adaptation to an existing AWS estate | Managed or external networking, registry and data references | Define which resources the platform creates and which the buyer retains. |
+
+Teams bring their own application image. Production sizing, availability, security acceptance and operational ownership are established for each customer environment.
 
 ## Architecture
 
@@ -76,11 +88,28 @@ bash scripts/install.sh
 
 Development Mode blocks AWS operations before credentials or subprocesses are used. Local Terraform checks use a disabled backend and mock AWS providers. Future AWS delivery uses an exact account, region, environment, source and plan digest. Destructive plans require separate recovery procedures. [Controls](SECURITY.md) · [Validation](VALIDATION.md) · [AWS Well-Architected alignment](docs/WELL-ARCHITECTED.md)
 
+The recorded local run passed **11 Python/HTTP tests** and **six Terraform mock tests**. Ruff, TFLint, Gitleaks and actionlint passed. Checkov recorded **164 passes and six failures**, with no skips; its strict gate remains enabled. Docker-engine execution, native Linux installation, hosted workflows and live AWS deployment remain untested. [Recorded evidence and findings](VALIDATION.md)
+
 Scaling is independent per service. Fixed capacity is Terraform-owned. For scaled services, the scaling target owns desired count while Terraform owns its bounds. Recovering an image requires a new, explicitly approved plan. [Operational trade-offs](docs/OPERATIONS.md)
 
-## Commercial distribution
+## Delivery and commercial enquiries
 
-The deterministic ZIP includes source, Terraform, documentation, editable diagrams, tests, SPDX inventory when available and per-file SHA-256 checks. Review local evidence and remaining acceptance steps in the [engineering report](FINAL-ENGINEERING-REPORT.md). The buyer operates future AWS resources. Commercial license terms remain an owner decision. [Commercial scope](PRODUCT.md) · [License status](LICENSE)
+The v1.0.0 engineering candidate packages the runtime source and operating documentation for technical evaluation and a scoped implementation engagement.
+
+| Included in this edition | To agree and validate for production |
+| --- | --- |
+| Python CLI, configuration profiles and integration examples | Application compatibility, image provenance and onboarding |
+| Four Terraform stacks, reusable modules and delivery workflows | Network/IAM integration, service sizing and live deployment |
+| Optional routing, data, scaling and telemetry configuration | Cost selections, security findings and recovery objectives |
+| Editable diagrams, tests, runbooks and checksum-based packaging | License, operational handover and support responsibilities |
+
+**Evaluation path:** validate a profile → map your container and existing resources → review security and cost decisions → agree a deployment and recovery acceptance plan.
+
+[Download the engineering candidate](https://github.com/emanuelgm1998-byte/aws-container-platform/releases/tag/v1.0.0) · [Commercial scope](PRODUCT.md) · [Engineering report](FINAL-ENGINEERING-REPORT.md) · [License status](LICENSE)
+
+The deterministic ZIP includes source, Terraform, documentation, tests, editable diagrams, a per-file SHA-256 manifest and SPDX inventory when supplied. Release assets are versioned snapshots. Final commercial use and redistribution terms require agreement with the owner.
+
+To scope an engagement, [contact Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) with your intended use, existing environment and acceptance requirements. Licensing, implementation, pricing and support are agreed separately; no managed service or SLA is included by this repository.
 
 ## Author and credentials
 

@@ -1,36 +1,60 @@
-![AWS Container Platform 03/07 con el grifo dorado](assets/banner.es.png)
+![AWS Container Platform con el grifo dorado](assets/banner.es.png)
 
 # AWS Container Platform
 
 **Build. Deploy. Scale. Secure.**
 
-Versión 1.0.0 · Arquitectura V3 · [English](README.md)
+Candidato de ingeniería 1.0.0 · Arquitectura V3 · Serie 03/07 · [English](README.md)
 
-Plataforma reutilizable para aplicaciones, APIs y workers en Amazon ECS Fargate, operada en la cuenta AWS del comprador. La configuración YAML controla red privada, imágenes inmutables, rutas y escalamiento.
+Plataforma Amazon ECS Fargate para APIs, aplicaciones web y workers, operada en la cuenta AWS del comprador. Una configuración YAML define red privada, revisiones de contenedor, rutas y escalamiento. Cuatro stacks Terraform separan infraestructura compartida, datos persistentes y servicios.
 
-## Valor para el equipo
+**Estado de entrega:** infraestructura y herramientas locales implementadas. Permanecen seis hallazgos de Checkov y la aceptación de un despliegue real. [Validación y límites](VALIDATION.md)
 
-La plataforma aplica el mismo contrato a una aplicación inicial o a varios servicios independientes. El comprador aporta sus contenedores y conserva el control del entorno, los datos y los costos.
+[Arquitectura](#arquitectura) · [Inicio rápido](#inicio-rápido) · [Validación](#seguridad-y-validación) · [Consultas comerciales](#entrega-y-consultas-comerciales)
+
+## Valor para el negocio
+
+Para equipos SaaS, responsables de aplicaciones y consultores que necesitan un entorno ECS repetible para sus propios contenedores.
+
+| Necesidad | Mecanismo incluido | Utilidad para el equipo |
+| --- | --- | --- |
+| Un entorno común para varias aplicaciones | Contrato de configuración con servicios independientes | Revisar rutas, capacidad y versiones de forma consistente. |
+| Controlar los cambios de aplicación | Digest inmutable, actualización gradual y circuit breaker | Hacer explícita la revisión prevista para entrega y recuperación. |
+| Integrarse con infraestructura existente | Referencias a red, registro y datos externos | Definir qué crea la plataforma y qué conserva el cliente. |
+
+El equipo aporta su imagen. Capacidad, disponibilidad, seguridad y operación se aceptan para cada entorno del comprador.
 
 ## Arquitectura
 
-![Fargate privado, entrega controlada y datos opcionales en AWS](architecture/diagrams/high-level.png)
+![Arquitectura AWS con Fargate privado, entrega controlada y datos opcionales](architecture/diagrams/high-level.png)
 
-Terraform separa el estado y ciclo de vida de Bootstrap, Foundation, Data y Runtime. Route 53 resuelve DNS, ACM aporta el certificado del ALB y WAF es una asociación opcional. Las tareas se ejecutan sin IP pública. [Diagramas editables](architecture/diagrams/README.md)
+Bootstrap, Foundation, Data y Runtime tienen estados independientes. Las tareas ECS usan subredes privadas; RDS y EFS opcionales usan subredes de datos aisladas. Route 53 resuelve el nombre opcional, ACM aporta el certificado del ALB y WAF es una asociación regional opcional. GitHub Actions pertenece al plano de entrega.
+
+[12 diagramas editables](architecture/diagrams/README.md) · [Decisiones](ARCHITECTURE-DECISIONS.md) · [Modelo de amenazas](architecture/threat-model/README.md)
 
 ## Capacidades y perfiles
 
-| Perfil | Alcance |
-| --- | --- |
-| Starter | Un servicio y una tarea por defecto. |
-| Professional | Servicios múltiples, escalamiento por servicio y opciones HTTPS y de datos. |
-| Enterprise | Mismo núcleo, estado por entorno y controles de aprobación adicionales. |
+- VPC gestionada o red existente; endpoints, NAT por zona o salida aportada por el cliente.
+- Registros gestionados o externos, imágenes por digest y configuración Linux X86_64/ARM64.
+- ALB interno o público, HTTPS, reglas por host/ruta y asociaciones DNS/WAF opcionales.
+- RDS PostgreSQL y EFS opcionales, cifrado, estado separado e integración AWS Backup.
+- Roles de tarea y ejecución separados, telemetría CloudWatch y escalamiento por servicio.
 
-Puedes usar la red gestionada, aportar una red existente, integrar AWS Secure Cloud Foundation o consumir un digest de AWS DevSecOps Platform. [Configuración y propiedad](docs/CONFIGURATION.md)
+| Perfil | Configuración inicial | Uso previsto |
+| --- | --- | --- |
+| Starter | Un servicio y una tarea, rutas opcionales | Primera aplicación. |
+| Professional | Varios servicios, escalamiento y datos/HTTPS opcionales | Equipos SaaS con aplicaciones independientes. |
+| Enterprise | Núcleo compartido, mayor retención y estados por entorno | Varios entornos con gobierno definido. |
+
+Todos comienzan en Development Mode. Los servicios con costo se eligen explícitamente. Los modos de integración cubren uso independiente, infraestructura del cliente, salidas de AWS Secure Cloud Foundation y digests de AWS DevSecOps Platform.
+
+[Configuración y propiedad](docs/CONFIGURATION.md) · [Costos](COST-ESTIMATION.md) · [Versiones](versions.lock)
 
 ## Inicio rápido
 
-**Windows PowerShell**
+Usa Python 3.10–3.14 desde la raíz del proyecto. El instalador mantiene el entorno virtual dentro del workspace.
+
+**PowerShell**
 
 ```powershell
 .\scripts\install.ps1
@@ -38,7 +62,7 @@ Puedes usar la red gestionada, aportar una red existente, integrar AWS Secure Cl
 .\.venv\Scripts\python.exe -m container_platform validate
 ```
 
-**Linux Bash**
+**Bash**
 
 ```bash
 bash scripts/install.sh
@@ -46,17 +70,52 @@ bash scripts/install.sh
 .venv/bin/python -m container_platform validate
 ```
 
-[Guía operativa en español](docs/GUIA-OPERATIVA.es.md) · [Inicio rápido completo](QUICKSTART.md)
+[Inicio rápido completo](QUICKSTART.md) · [Guía operativa en español](docs/GUIA-OPERATIVA.es.md) · [Tu propio contenedor](docs/CONFIGURATION.md#bring-your-own-container) · [Despliegue](docs/DEPLOYMENT.md)
 
-## Seguridad, validación y distribución
+## Seguridad y validación
 
-El modo Development bloquea las llamadas AWS. Consulta la [evidencia local](VALIDATION.md), las [estimaciones de costos](COST-ESTIMATION.md) y el [informe de ingeniería](FINAL-ENGINEERING-REPORT.md) para los resultados y límites comprobados. La licencia comercial definitiva queda pendiente del propietario. [Alcance del producto](PRODUCT.md)
+Development Mode bloquea operaciones AWS antes de usar credenciales o subprocesos. Terraform local usa backend desactivado y proveedores simulados. La entrega futura comprueba cuenta, región, entorno, fuente y digest del plan.
+
+Pasaron **11 pruebas Python/HTTP** y **seis pruebas Terraform simuladas**, junto con Ruff, TFLint, Gitleaks y actionlint. Checkov registró **164 comprobaciones aprobadas, seis fallidas y ninguna omitida**; su control estricto sigue activo. Docker Engine, Linux nativo, workflows alojados y despliegue AWS permanecen sin verificar.
+
+La capacidad fija pertenece a Terraform. Cuando hay escalamiento, el objetivo de escalamiento controla el número deseado y Terraform controla sus límites. Recuperar una imagen requiere un nuevo plan aprobado.
+
+[Evidencia y hallazgos](VALIDATION.md) · [Seguridad](SECURITY.md) · [Operación](docs/OPERATIONS.md) · [AWS Well-Architected](docs/WELL-ARCHITECTED.md)
+
+## Mapa del repositorio
+
+| Ruta | Contenido |
+| --- | --- |
+| [container_platform](container_platform/) | CLI, configuración, entregas y empaquetado |
+| [terraform](terraform/) | Cuatro stacks y módulos compartidos |
+| [workflows](.github/workflows/) | CI, empaquetado y plan/aplicación protegidos |
+| [examples](examples/) | Aplicación HTTP y configuraciones |
+| [tests](tests/) | Comportamiento local e integridad |
+
+## Entrega y consultas comerciales
+
+El candidato v1.0.0 reúne código, diagramas y documentación para una evaluación técnica y una implementación con alcance acordado.
+
+| Incluido | Por acordar y validar para producción |
+| --- | --- |
+| CLI, perfiles y ejemplos | Compatibilidad, procedencia de imagen e incorporación |
+| Cuatro stacks y workflows | Red, IAM, capacidad y despliegue real |
+| Rutas, datos, escalamiento y monitoreo opcionales | Costos, hallazgos de seguridad y recuperación |
+| Diagramas, pruebas, guías y empaquetado con checksums | Licencia, traspaso operativo y soporte |
+
+**Ruta de evaluación:** validar un perfil → mapear contenedores y recursos existentes → revisar seguridad y costos → acordar pruebas de despliegue y recuperación.
+
+[Descargar candidato v1.0.0](https://github.com/emanuelgm1998-byte/aws-container-platform/releases/tag/v1.0.0) · [Alcance comercial](PRODUCT.md) · [Informe de ingeniería](FINAL-ENGINEERING-REPORT.md) · [Licencia](LICENSE)
+
+El ZIP determinista incluye fuentes, Terraform, documentación, pruebas, diagramas, manifiesto SHA-256 e inventario SPDX cuando se aporta. Cada release conserva su versión fija. Los términos de uso comercial y redistribución requieren acuerdo con el propietario.
+
+Para definir un proyecto, [contacta a Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) e indica el uso previsto, tu entorno actual y los criterios de aceptación. Licencia, implementación, precio y soporte se acuerdan por separado. El repositorio no incluye un servicio gestionado ni un SLA.
 
 ## Autor y credenciales
 
 **Emanuel Gonzalez Michea** · [GitHub](https://github.com/emanuelgm1998-byte) · [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
 
-Selecciona un sello para verificar la credencial en Credly.
+Selecciona una insignia para verificar la credencial en Credly.
 
 <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" width="126" height="126" alt="AWS Certified Developer – Associate"></a>
 <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" width="126" height="126" alt="CompTIA Security+ ce Certification"></a>
