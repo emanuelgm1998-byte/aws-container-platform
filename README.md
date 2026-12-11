@@ -12,6 +12,18 @@ A buyer-operated Amazon ECS Fargate platform for APIs, web applications and work
 
 [Architecture](#architecture) · [Quick start](#quick-start) · [Validation](#security-and-assurance) · [Commercial enquiries](#delivery-and-commercial-enquiries)
 
+## Commercial fit
+
+**Give application teams a consistent private ECS Fargate runtime.**
+
+**Best fit:** SaaS teams bringing their own containerized APIs and services.
+
+**Current deliverable:** Four Terraform stacks, service configuration and immutable release inputs.
+
+**Evaluation status:** Engineering candidate; six recorded policy findings and live acceptance remain.
+
+[Scope, evaluation and acceptance criteria](COMMERCIAL-BRIEF.md) · [Discuss your project](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
+
 ## Business value
 
 For SaaS teams, application owners and cloud consultants who want a repeatable ECS Fargate runtime for their own containers. The platform separates application releases from shared infrastructure and persistent data ownership.

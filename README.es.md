@@ -12,6 +12,18 @@ Plataforma Amazon ECS Fargate para APIs, aplicaciones web y workers, operada en 
 
 [Arquitectura](#arquitectura) · [Inicio rápido](#inicio-rápido) · [Validación](#seguridad-y-validación) · [Consultas comerciales](#entrega-y-consultas-comerciales)
 
+## Encaje comercial
+
+**Dar a los equipos una base consistente de ejecución privada en ECS Fargate.**
+
+**Cliente objetivo:** Equipos SaaS con APIs y servicios empaquetados en contenedores.
+
+**Entregable actual:** Cuatro stacks Terraform, configuración por servicio y referencias inmutables de entrega.
+
+**Estado de compra técnica:** Candidato de ingeniería; seis hallazgos de política registrados y aceptación real pendientes.
+
+[Alcance, evaluación y criterios de aceptación](COMMERCIAL-BRIEF.es.md) · [Conversar sobre tu proyecto](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
+
 ## Valor para el negocio
 
 Para equipos SaaS, responsables de aplicaciones y consultores que necesitan un entorno ECS repetible para sus propios contenedores.
