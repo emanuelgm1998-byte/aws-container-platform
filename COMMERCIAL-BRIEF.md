@@ -1,46 +1,37 @@
-# Container Platform — commercial brief
+# AWS Container Platform — commercial brief
 
-[Español](COMMERCIAL-BRIEF.es.md) · [Technical documentation](README.md)
+[Español](COMMERCIAL-BRIEF.es.md) · [Technical documentation](README.md) · [Compare solutions](https://github.com/emanuelgm1998-byte/emanuelgm1998-byte/blob/main/SOLUTIONS.md)
 
 ## Business decision
 
-Give application teams a consistent private ECS Fargate runtime.
+**Onboard an existing container into a consistent private ECS Fargate runtime.**
 
-Best fit: SaaS teams bringing their own containerized APIs and services. Evaluation establishes technical fit before an implementation, license or support agreement.
+SaaS and application teams with a containerized API, web service or worker and an identified infrastructure owner.
 
-## Available scope
+## Proposed pilot
 
-Four Terraform stacks, service configuration and immutable release inputs.
+Select one image digest and one service. Agree health checks, ingress, egress and persistence, then validate a profile before planning an authorized deployment.
 
-**Maturity:** Engineering candidate; six recorded policy findings and live acceptance remain. The README and validation reports identify executed checks and their limitations. Public source availability does not change the repository license.
+The buyer supplies the image digest, health-check endpoint, traffic expectations, persistence needs and existing network references. Agree scope and deliverables before changing the buyer's environment.
 
-## Evaluation scenario
-
-The buyer supplies: container digest, health checks, traffic, persistence and network requirements. Select one bounded scenario and run the documented local validation. Use the evidence to identify decisions, dependencies and remaining integration work for that environment.
-
-## Engagement options to scope
-
-| Option | Outcome to define in a proposal |
+| Pilot deliverable | Content to agree |
 | --- | --- |
-| Architecture review | Constraints, technical decisions and a prioritized implementation backlog |
-| Bounded pilot | One scenario, authorized inputs and acceptance evidence |
-| Implementation and integration | Environment-specific adaptation, tests and a recovery plan |
-| Operational handover | Runbooks, ownership, training and support terms |
+| Service onboarding | Reviewed image, ports, health checks, routing and resource settings |
+| Infrastructure boundary | Ownership across bootstrap, foundation, data and runtime stacks |
+| Operational acceptance | Evidence for deployment, scaling, rollback and any selected data recovery |
 
-These are proposal structures, not contracted packages, published prices or availability commitments.
+## Available evidence and remaining acceptance
 
-## Proposed acceptance criteria
+The engineering candidate provides four Terraform stacks, a configuration CLI, delivery workflows and operating documentation. Recorded validation passed 11 Python/HTTP tests and six Terraform mock tests. Six Checkov findings remain open; Docker-engine execution and live AWS acceptance are pending. [Review the technical record](README.md#security-and-assurance).
 
-Image starts correctly; routing and health checks pass; scaling, rollback and data recovery meet agreed objectives.
+**Proposed criteria for the buyer's environment:** The supplied image starts and passes health checks; routing and private connectivity work; scaling behavior is measured; an approved rollback restores the selected image; any persistence meets agreed recovery objectives.
 
-An agreement must specify scope, environment, accountable owners, evidence and defect handling. Local results do not replace acceptance in the buyer's infrastructure.
+## Scope boundaries
 
-## Ownership and commercial boundaries
+The buyer supplies the application image. Traffic sizing, external dependencies, data migration and availability objectives are specific to that application. This candidate does not establish production acceptance for an arbitrary image.
 
-The buyer controls accounts, data, credentials and authorizations. Identify created and existing resources, state ownership and third-party service costs before integration. This repository guarantees no savings, regulatory certification, availability or SLA.
-
-Licensing, professional services, hosting and support are separate terms. Review the repository license before commercial use or redistribution.
+The buyer controls accounts, data, credentials and authorizations. Agree operational ownership, AWS and third-party costs, recovery and defect handling. The repository's existing license governs current rights; professional services, hosting and support require separate terms. This brief sets no price or SLA and guarantees no savings or compliance outcome.
 
 ## Next step
 
-[Contact Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) with the business problem, current environment, priority scenario and success criteria. Keep secrets and customer records out of public channels.
+[Discuss the pilot](https://www.linkedin.com/in/emanuel-gonzalez-michea/) with the image digest, health-check endpoint, traffic expectations, persistence needs and existing network references. Start by defining one scenario and the evidence needed to accept it.

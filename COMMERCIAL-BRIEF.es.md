@@ -1,46 +1,37 @@
-# Container Platform — ficha comercial
+# AWS Container Platform — ficha comercial
 
-[English](COMMERCIAL-BRIEF.md) · [Documentación técnica](README.es.md)
+[English](COMMERCIAL-BRIEF.md) · [Documentación técnica](README.es.md) · [Comparar soluciones](https://github.com/emanuelgm1998-byte/emanuelgm1998-byte/blob/main/SOLUTIONS.es.md)
 
-## Decisión que facilita
+## Decisión de negocio
 
-Dar a los equipos una base consistente de ejecución privada en ECS Fargate.
+**Incorporar un contenedor existente a una base consistente de ejecución privada en ECS Fargate.**
 
-Cliente objetivo: Equipos SaaS con APIs y servicios empaquetados en contenedores. El propósito de la evaluación es comprobar encaje técnico antes de acordar implementación, licencia o soporte.
+Equipos SaaS y de aplicaciones con una API, servicio web o worker en contenedor y un responsable de infraestructura definido.
 
-## Alcance disponible
+## Piloto propuesto
 
-Cuatro stacks Terraform, configuración por servicio y referencias inmutables de entrega.
+Seleccionar un digest de imagen y un servicio. Acordar salud, entrada, salida y persistencia; después validar un perfil antes de planificar un despliegue autorizado.
 
-**Madurez:** Candidato de ingeniería; seis hallazgos de política registrados y aceptación real pendientes. El README y los informes de validación identifican las pruebas ejecutadas y sus límites. La disponibilidad pública del código no modifica su licencia.
+El comprador aporta el digest de imagen, el endpoint de salud, el tráfico esperado, las necesidades de persistencia y las referencias de red existentes. El alcance y los entregables se acuerdan antes de intervenir su entorno.
 
-## Ejemplo de evaluación
-
-El comprador aporta: digest del contenedor, comprobaciones de salud, tráfico, persistencia y requisitos de red. Se selecciona un escenario acotado y se ejecuta la validación local documentada. Los resultados se convierten en una lista de decisiones, dependencias y trabajo pendiente para ese entorno.
-
-## Modalidades para acordar
-
-| Modalidad | Resultado que debe especificarse en la propuesta |
+| Entregable del piloto | Contenido que debe acordarse |
 | --- | --- |
-| Revisión de arquitectura | Alcance, restricciones, decisiones técnicas y backlog priorizado |
-| Piloto acotado | Un escenario, datos autorizados y evidencia de aceptación |
-| Implementación e integración | Adaptación al entorno, pruebas y plan de recuperación |
-| Transferencia operativa | Runbooks, responsables, formación y condiciones de soporte |
+| Incorporación de servicio | Imagen, puertos, salud, rutas y recursos revisados |
+| Límite de infraestructura | Propiedad entre los stacks de bootstrap, foundation, datos y runtime |
+| Aceptación operativa | Evidencia de despliegue, escalado, rollback y recuperación de datos seleccionada |
 
-Estas modalidades sirven para definir una propuesta; no constituyen paquetes contratados, precios publicados ni promesas de disponibilidad.
+## Evidencia disponible y aceptación pendiente
 
-## Criterios de aceptación propuestos
+El candidato incluye cuatro stacks Terraform, CLI de configuración, workflows de entrega y documentación operativa. El registro aprobó 11 pruebas Python/HTTP y seis pruebas Terraform simuladas. Se mantienen seis hallazgos Checkov; están pendientes la ejecución con Docker Engine y la aceptación AWS real. [Consultar el registro técnico](README.es.md#seguridad-y-validación).
 
-Imagen iniciada correctamente; rutas y salud verificadas; escalado, rollback y recuperación cumplen objetivos acordados.
+**Criterios propuestos para el entorno del comprador:** La imagen aportada inicia y supera los controles de salud; funcionan rutas y conectividad privada; se mide el escalado; un rollback aprobado restaura la imagen seleccionada; la persistencia cumple los objetivos de recuperación acordados.
 
-Cada contrato debe concretar alcance, entorno, responsables, evidencia requerida y tratamiento de defectos. Los resultados locales no sustituyen las pruebas en la infraestructura del comprador.
+## Límites del alcance
 
-## Responsabilidades y costos
+El comprador aporta la imagen de aplicación. Dimensionamiento, dependencias externas, migración de datos y disponibilidad dependen de esa aplicación. El candidato no establece aceptación productiva para cualquier imagen.
 
-El comprador controla sus cuentas, datos, credenciales y autorizaciones. La propuesta debe identificar los recursos creados, los existentes, el propietario del estado y los costos de servicios externos. No se garantizan ahorros, cumplimiento normativo, disponibilidad ni SLA con este repositorio.
+El comprador conserva el control de cuentas, datos, credenciales y autorizaciones. Deben acordarse responsables, costos AWS y de terceros, recuperación y tratamiento de defectos. La licencia vigente del repositorio determina los derechos actuales; servicios profesionales, hosting y soporte requieren términos separados. Este documento no fija precios, SLA ni garantiza ahorros o cumplimiento.
 
-Licencia, servicios profesionales, hosting y soporte se acuerdan por separado. Revisar las condiciones del repositorio antes del uso o la redistribución comercial.
+## Siguiente paso
 
-## Próximo paso
-
-[Contactar a Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) con el problema de negocio, entorno actual, escenario prioritario y criterios de éxito. No enviar secretos ni información de clientes por canales públicos.
+[Conversar sobre el piloto](https://www.linkedin.com/in/emanuel-gonzalez-michea/) con el digest de imagen, el endpoint de salud, el tráfico esperado, las necesidades de persistencia y las referencias de red existentes. La primera decisión es concretar un escenario y su evidencia de aceptación.

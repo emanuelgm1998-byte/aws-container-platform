@@ -12,18 +12,6 @@ Plataforma Amazon ECS Fargate para APIs, aplicaciones web y workers, operada en 
 
 [Arquitectura](#arquitectura) · [Inicio rápido](#inicio-rápido) · [Validación](#seguridad-y-validación) · [Consultas comerciales](#entrega-y-consultas-comerciales)
 
-## Encaje comercial
-
-**Dar a los equipos una base consistente de ejecución privada en ECS Fargate.**
-
-**Cliente objetivo:** Equipos SaaS con APIs y servicios empaquetados en contenedores.
-
-**Entregable actual:** Cuatro stacks Terraform, configuración por servicio y referencias inmutables de entrega.
-
-**Estado de compra técnica:** Candidato de ingeniería; seis hallazgos de política registrados y aceptación real pendientes.
-
-[Alcance, evaluación y criterios de aceptación](COMMERCIAL-BRIEF.es.md) · [Conversar sobre tu proyecto](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
-
 ## Valor para el negocio
 
 Para equipos SaaS, responsables de aplicaciones y consultores que necesitan un entorno ECS repetible para sus propios contenedores.
@@ -106,6 +94,8 @@ La capacidad fija pertenece a Terraform. Cuando hay escalamiento, el objetivo de
 
 ## Entrega y consultas comerciales
 
+[Ficha comercial y piloto propuesto](COMMERCIAL-BRIEF.es.md) · [Comparar las soluciones AWS](https://github.com/emanuelgm1998-byte/emanuelgm1998-byte/blob/main/SOLUTIONS.es.md)
+
 El candidato v1.0.0 reúne código, diagramas y documentación para una evaluación técnica y una implementación con alcance acordado.
 
 | Incluido | Por acordar y validar para producción |
@@ -121,7 +111,7 @@ El candidato v1.0.0 reúne código, diagramas y documentación para una evaluaci
 
 El ZIP determinista incluye fuentes, Terraform, documentación, pruebas, diagramas, manifiesto SHA-256 e inventario SPDX cuando se aporta. Cada release conserva su versión fija. Los términos de uso comercial y redistribución requieren acuerdo con el propietario.
 
-Para definir un proyecto, [contacta a Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) e indica el uso previsto, tu entorno actual y los criterios de aceptación. Licencia, implementación, precio y soporte se acuerdan por separado. El repositorio no incluye un servicio gestionado ni un SLA.
+Para definir el piloto, [contacta a Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) con el digest de imagen, el endpoint de salud, el tráfico esperado, las necesidades de persistencia y las referencias de red existentes. Licencia, implementación, precio y soporte se acuerdan por separado; el repositorio no incluye un servicio gestionado ni un SLA.
 
 ## Autor y credenciales
 

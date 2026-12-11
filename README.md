@@ -12,18 +12,6 @@ A buyer-operated Amazon ECS Fargate platform for APIs, web applications and work
 
 [Architecture](#architecture) · [Quick start](#quick-start) · [Validation](#security-and-assurance) · [Commercial enquiries](#delivery-and-commercial-enquiries)
 
-## Commercial fit
-
-**Give application teams a consistent private ECS Fargate runtime.**
-
-**Best fit:** SaaS teams bringing their own containerized APIs and services.
-
-**Current deliverable:** Four Terraform stacks, service configuration and immutable release inputs.
-
-**Evaluation status:** Engineering candidate; six recorded policy findings and live acceptance remain.
-
-[Scope, evaluation and acceptance criteria](COMMERCIAL-BRIEF.md) · [Discuss your project](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
-
 ## Business value
 
 For SaaS teams, application owners and cloud consultants who want a repeatable ECS Fargate runtime for their own containers. The platform separates application releases from shared infrastructure and persistent data ownership.
@@ -106,6 +94,8 @@ Scaling is independent per service. Fixed capacity is Terraform-owned. For scale
 
 ## Delivery and commercial enquiries
 
+[Commercial brief and proposed pilot](COMMERCIAL-BRIEF.md) · [Compare the AWS solutions](https://github.com/emanuelgm1998-byte/emanuelgm1998-byte/blob/main/SOLUTIONS.md)
+
 The v1.0.0 engineering candidate packages the runtime source and operating documentation for technical evaluation and a scoped implementation engagement.
 
 | Included in this edition | To agree and validate for production |
@@ -121,7 +111,7 @@ The v1.0.0 engineering candidate packages the runtime source and operating docum
 
 The deterministic ZIP includes source, Terraform, documentation, tests, editable diagrams, a per-file SHA-256 manifest and SPDX inventory when supplied. Release assets are versioned snapshots. Final commercial use and redistribution terms require agreement with the owner.
 
-To scope an engagement, [contact Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) with your intended use, existing environment and acceptance requirements. Licensing, implementation, pricing and support are agreed separately; no managed service or SLA is included by this repository.
+To scope the pilot, [contact Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) with the image digest, health-check endpoint, traffic expectations, persistence needs and existing network references. Licensing, implementation, pricing and support are agreed separately; this repository includes no managed service or SLA.
 
 ## Author and credentials
 
