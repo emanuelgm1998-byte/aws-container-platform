@@ -2,7 +2,7 @@
 
 # AWS Container Platform
 
-**Build. Deploy. Scale. Secure.**
+**Dimensiona servicios privados en ECS Fargate antes de aprobar el despliegue.**
 
 Candidato de ingeniería 1.0.0 · Arquitectura V3 · Serie 03/07 · [English](README.md)
 
@@ -23,6 +23,16 @@ Para equipos SaaS, responsables de aplicaciones y consultores que necesitan un e
 | Integrarse con infraestructura existente | Referencias a red, registro y datos externos | Definir qué crea la plataforma y qué conserva el cliente. |
 
 El equipo aporta su imagen. Capacidad, disponibilidad, seguridad y operación se aceptan para cada entorno del comprador.
+
+### ¿Cuánta capacidad reserva esta configuración?
+
+La API de ejemplo reserva una tarea, 256 unidades de CPU y 512 MiB. El informe separa capacidad mínima, deseada y máxima por servicio y en total. Excluye la capacidad temporal durante el despliegue, el consumo observado y los precios.
+
+**Prueba local** · Python 3.10–3.14 con [requirements.txt](requirements.txt) · [Código](container_platform/capacity.py) · [Pruebas](tests/test_capacity.py)
+
+```sh
+python -m container_platform capacity --config config/platform.example.yaml
+```
 
 ## Arquitectura
 

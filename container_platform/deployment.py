@@ -1,13 +1,13 @@
 """Buyer-only operations. No cloud process starts before the mode gate."""
-from hashlib import sha256
 import json
 import re
-from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+from hashlib import sha256
+from pathlib import Path
 
-from .common import ROOT, WORK, STACKS, isolated, run, save, stable, tool
+from .common import ROOT, STACKS, WORK, isolated, run, save, stable, tool
 from .configuration import DIGEST, inputs, need
 
 

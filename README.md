@@ -2,7 +2,7 @@
 
 # AWS Container Platform
 
-**Build. Deploy. Scale. Secure.**
+**Size private ECS Fargate services before committing to a rollout.**
 
 Engineering candidate 1.0.0 · Architecture V3 · Series 03/07 · [Español](README.es.md)
 
@@ -23,6 +23,16 @@ For SaaS teams, application owners and cloud consultants who want a repeatable E
 | Adaptation to an existing AWS estate | Managed or external networking, registry and data references | Define which resources the platform creates and which the buyer retains. |
 
 Teams bring their own application image. Production sizing, availability, security acceptance and operational ownership are established for each customer environment.
+
+### How much capacity does this configuration reserve?
+
+The sample API reserves one task, 256 CPU units and 512 MiB. The report separates minimum, desired and maximum capacity by service and across the stack. It excludes temporary rollout overlap, observed utilization and pricing.
+
+**Run locally** · Python 3.10–3.14 with [requirements.txt](requirements.txt) · [Implementation](container_platform/capacity.py) · [Tests](tests/test_capacity.py)
+
+```sh
+python -m container_platform capacity --config config/platform.example.yaml
+```
 
 ## Architecture
 

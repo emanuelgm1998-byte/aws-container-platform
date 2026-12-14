@@ -1,12 +1,12 @@
 """Credential isolation, configuration, installer safety and packaging."""
 import contextlib
 import io
-from pathlib import Path
+import json
+import os
 import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
-import os
-import json
 
 from container_platform.cli import main
 from container_platform.common import ROOT, Problem, isolated, stable
@@ -58,7 +58,7 @@ class ConfigTests(unittest.TestCase):
         self.config["services"][0]["memory"]=999
         with self.assertRaisesRegex(Problem,"Fargate"):
             check(self.config)
-        self.config["services"][0].update(memory=512,scaling=dict(minimum=4,maximum=2,cpu_target=60))
+        self.config["services"][0].update(memory=512,scaling={"minimum": 4, "maximum": 2, "cpu_target": 60})
         with self.assertRaisesRegex(Problem,"autoscaling"):
             check(self.config)
 
@@ -98,6 +98,7 @@ class ConfigTests(unittest.TestCase):
         second=package(self.folder/"two")
         self.assertEqual(first.read_bytes(),second.read_bytes())
         verify(first,self.folder/"new")
+        self.assertTrue((self.folder / "new/COMMERCIAL-BRIEF.es.md").is_file())
         self.assertTrue((self.folder/"new/terraform/stacks/runtime/main.tf").is_file())
 
 

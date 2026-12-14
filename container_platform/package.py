@@ -1,14 +1,15 @@
 """Deterministic ZIP and fail-closed archive verification."""
-from hashlib import sha256
 import re
+from hashlib import sha256
 from pathlib import Path, PurePosixPath
-from zipfile import ZipFile, ZipInfo, ZIP_STORED
 from tempfile import NamedTemporaryFile
+from zipfile import ZIP_STORED, ZipFile, ZipInfo
+
 from .common import ROOT, Problem
 
 TREES={".github","architecture","assets","config","container_platform","docs","examples","policies",
        "profiles","scripts","security","terraform","tests"}
-ROOT_ITEMS={".gitattributes",".gitignore","pyproject.toml","requirements.txt","manifest.json","versions.lock","Makefile","LICENSE"}
+ROOT_ITEMS={"COMMERCIAL-BRIEF.es.md",".gitattributes",".gitignore","pyproject.toml","requirements.txt","manifest.json","versions.lock","Makefile","LICENSE"}
 TYPES={".md",".py",".yaml",".yml",".json",".tf",".hcl",".svg",".png",".ps1",".sh",".rego",".mmd",".toml",".txt"}
 IGNORE={".terraform",".git",".venv",".tools",".platform","dist","__pycache__","platform.local.yaml"}
 REQUIRED={"README.md","README.es.md","manifest.json","container_platform/cli.py","terraform/bootstrap/main.tf",

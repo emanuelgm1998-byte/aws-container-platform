@@ -2,23 +2,24 @@
 import argparse
 import json
 import os
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
 from zipfile import BadZipFile
 
 import yaml
 
 from . import __version__
-from .common import ROOT, WORK, STACKS, Problem, isolated, run, save, stable
+from .common import ROOT, STACKS, WORK, Problem, isolated, run, save, stable
 from .configuration import inputs, load, need
-from .deployment import Deployment, build, gate, image_gate, selection, local_image
+from .deployment import Deployment, build, gate, image_gate, local_image, selection
 from .package import package, verify
 
 DEFAULT = ROOT/"config/platform.local.yaml"
 COMMANDS = {
     "install":"Install hash-locked Python dependencies in a local venv", "configure":"Validate YAML and generate stack inputs",
+    "capacity":"Summarize configured task ranges and CPU and memory reservations",
     "preflight":"Inspect local tools without AWS calls", "validate":"Run local validation and optionally Terraform mocks",
     "build":"Build an application image locally", "scan":"Scan a local image or saved archive",
     "plan":"Create an AWS plan for explicit approval", "deploy":"Apply the exact reviewed plan",
@@ -158,6 +159,9 @@ def execute(args):
         return configure(args)
     path=ROOT/"config/platform.example.yaml" if args.config==DEFAULT and not DEFAULT.exists() else args.config
     cfg=load(path)
+    if action == "capacity":
+        from .capacity import summarize
+        return summarize(cfg["services"])
     if action=="validate":
         return validate(cfg,args.full)
     if action=="build":

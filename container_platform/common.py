@@ -1,10 +1,10 @@
 """Local I/O and isolated subprocesses."""
 import json
 import os
-from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 WORK = ROOT / ".platform"

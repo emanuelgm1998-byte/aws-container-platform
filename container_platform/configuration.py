@@ -3,8 +3,10 @@ import fnmatch
 import ipaddress
 import json
 import re
+
 import yaml
 from jsonschema import Draft202012Validator
+
 from .common import ROOT, Problem
 
 
@@ -53,10 +55,10 @@ DIGEST = re.compile(r"[a-z0-9][a-z0-9._:/-]+@sha256:[0-9a-f]{64}")
 FARGATE = {256:{512,1024,2048},512:set(range(1024,4097,1024)),1024:set(range(2048,8193,1024)),
            2048:set(range(4096,16385,1024)),4096:set(range(8192,30721,1024)),
            8192:set(range(16384,61441,4096)),16384:set(range(32768,122881,8192))}
-DEFAULT = dict(source="build",image="",context="examples/sample-api",dockerfile="Dockerfile",port=8080,
-               cpu=256,memory=512,architecture="X86_64",desired=1,critical=False,spot=False,discover=False,
-               mount_path="",user="65532:65532",readonly=True,health_command=["CMD","/usr/bin/python","/app/health.py"],
-               health_path="/health",environment={},secrets={},secret_kms_arns=[],registry_secret="",route=None,scaling=None)
+DEFAULT = {"source": "build", "image": "", "context": "examples/sample-api", "dockerfile": "Dockerfile", "port": 8080,
+               "cpu": 256, "memory": 512, "architecture": "X86_64", "desired": 1, "critical": False, "spot": False, "discover": False,
+               "mount_path": "", "user": "65532:65532", "readonly": True, "health_command": ["CMD", "/usr/bin/python", "/app/health.py"],
+               "health_path": "/health", "environment": {}, "secrets": {}, "secret_kms_arns": [], "registry_secret": "", "route": None, "scaling": None}
 
 
 def load(path):
@@ -167,7 +169,7 @@ def service_constraints(cfg, s):
     need(cfg["network"]["connectivity"] != "endpoints" or all(ref.startswith("arn:aws:secretsmanager:"+cfg["region"]+":") for ref in refs), "Endpoint mode needs regional secrets.")
     need(not set(s["environment"]) & set(s["secrets"]), "Environment and secret keys must be distinct.")
     for name in s["environment"]:
-        need(not re.search(r"PASSWORD|SECRET|TOKEN|PRIVATE_KEY|API_KEY",name,re.I), "Use secret references for sensitive values.")
+        need(not re.search(r"PASSWORD|SECRET|TOKEN|PRIVATE_KEY|API_KEY",name,re.IGNORECASE), "Use secret references for sensitive values.")
 
 
 def inputs(cfg, stack, foundation=None, data_contract=None, digests=None):
